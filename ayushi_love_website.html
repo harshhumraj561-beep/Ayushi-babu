@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayushi ❤️</title>
+<style>
+body{
+margin:0;font-family:Arial,sans-serif;overflow:hidden;
+background:linear-gradient(135deg,#ff8fb1,#ff4d6d);
+color:white;text-align:center;
+}
+.page{display:none;height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:20px;box-sizing:border-box}
+.active{display:flex}
+button{
+padding:12px 24px;border:none;border-radius:30px;
+font-size:18px;cursor:pointer;margin:10px;
+}
+.yes{background:white;color:#ff3366}
+.no{background:#ff3366;color:white;position:relative}
+.emoji{
+position:fixed;top:-50px;font-size:24px;pointer-events:none;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+.card{
+background:rgba(255,255,255,.15);
+padding:25px;border-radius:20px;max-width:700px;
+backdrop-filter:blur(6px);
+}
+</style>
+</head>
+<body>
+
+<div id="page1" class="page active">
+<div class="card">
+<h1>💖 Ayushi 💖</h1>
+<h2>Tu abhi bhi humse pyaar krti hai na? 🥺❤️</h2>
+<button class="yes" onclick="nextPage()">YES 💖</button>
+<button id="noBtn" class="no">NO 😤</button>
+</div>
+</div>
+
+<div id="page2" class="page">
+<div class="card">
+<h2>💌 Message For You 💌</h2>
+<p>
+🥺❤️ Babu, I know aaj jo hua wo acha nai hua...<br><br>
+🌸 Ayushi, let's fix na firse...<br><br>
+🤝 Kyu pehle ki tarah apne relationship ko silent treatment de rahe hai humlog aur kharab kr rahe hai...<br><br>
+😔 Dekho I know tumko bura laga...<br><br>
+💭 But bacha tum bhi to smjho na ki koi aur ladka ka baat hoga to humko bhi bura lagega na...<br><br>
+🫶 Isiliye please babu...<br><br>
+🌷 Thoda tum smjho, thoda hum smjhte hai...<br><br>
+💕 Aise angry-angry reh ke nai na hoga jaan...<br><br>
+🥹❤️ I miss my best friend.
+</p>
+<button onclick="showFinal()">Continue ❤️</button>
+</div>
+</div>
+
+<div id="page3" class="page">
+<div class="card">
+<h1>❤️ I LOVE YOU AYUSHI ❤️</h1>
+<h2>🧸🤗🌹💖</h2>
+<p>
+No matter kitna bhi fight ho jaye...<br>
+Tum meri favourite person ho ❤️<br><br>
+Can we start again? 🥺💕
+</p>
+</div>
+</div>
+
+<script>
+const emojis=["💖","❤️","💕","💘","🧸","🌹","🌷","🥰","😘","✨"];
+
+function rain(){
+ const e=document.createElement("div");
+ e.className="emoji";
+ e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.animationDuration=(4+Math.random()*6)+"s";
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),10000);
+}
+setInterval(rain,200);
+
+const noBtn=document.getElementById("noBtn");
+document.addEventListener("mousemove",(ev)=>{
+ const rect=noBtn.getBoundingClientRect();
+ const dx=ev.clientX-(rect.left+rect.width/2);
+ const dy=ev.clientY-(rect.top+rect.height/2);
+ const dist=Math.sqrt(dx*dx+dy*dy);
+ if(dist<120){
+   noBtn.style.position="fixed";
+   noBtn.style.left=Math.random()*(window.innerWidth-120)+"px";
+   noBtn.style.top=Math.random()*(window.innerHeight-60)+"px";
+ }
+});
+
+function nextPage(){
+ document.getElementById("page1").classList.remove("active");
+ document.getElementById("page2").classList.add("active");
+}
+
+function showFinal(){
+ document.getElementById("page2").classList.remove("active");
+ document.getElementById("page3").classList.add("active");
+}
+</script>
+
+</body>
+</html>
